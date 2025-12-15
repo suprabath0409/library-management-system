@@ -10,17 +10,28 @@ spring:
         locator:
           enabled: true
           lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
       routes:
         - id: book-service
-          uri: lb://book-service
+          uri: lb://BOOK-SERVICE
           predicates:
             - Path=/books/**
         - id: member-service
-          uri: lb://member-service
+          uri: lb://MEMBER-SERVICE
           predicates:
             - Path=/members/**
         - id: issue-service
-          uri: lb://issue-service
+          uri: lb://ISSUE-SERVICE
           predicates:
             - Path=/issues/**
 

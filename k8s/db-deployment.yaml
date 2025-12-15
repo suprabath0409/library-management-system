@@ -1,0 +1,107 @@
+# MySQL Book DB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-book
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-book
+  template:
+    metadata:
+      labels:
+        app: mysql-book
+    spec:
+      containers:
+      - name: mysql-book
+        image: mysql:8.0
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: password
+        - name: MYSQL_DATABASE
+          value: book_db
+        ports:
+        - containerPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-book
+spec:
+  selector:
+    app: mysql-book
+  ports:
+    - port: 3306
+---
+# MySQL Member DB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-member
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-member
+  template:
+    metadata:
+      labels:
+        app: mysql-member
+    spec:
+      containers:
+      - name: mysql-member
+        image: mysql:8.0
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: password
+        - name: MYSQL_DATABASE
+          value: member_db
+        ports:
+        - containerPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-member
+spec:
+  selector:
+    app: mysql-member
+  ports:
+    - port: 3306
+---
+# MySQL Issue DB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-issue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-issue
+  template:
+    metadata:
+      labels:
+        app: mysql-issue
+    spec:
+      containers:
+      - name: mysql-issue
+        image: mysql:8.0
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: password
+        - name: MYSQL_DATABASE
+          value: issue_db
+        ports:
+        - containerPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-issue
+spec:
+  selector:
+    app: mysql-issue
+  ports:
+    - port: 3306

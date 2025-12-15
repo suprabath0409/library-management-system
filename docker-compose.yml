@@ -21,6 +21,17 @@ services:
     networks:
       - library-network
 
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+      - eureka-server
+    networks:
+      - library-network
+
   mysql-book:
     image: mysql:8.0
     container_name: mysql-book
