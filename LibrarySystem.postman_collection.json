@@ -1,0 +1,190 @@
+{
+    "info": {
+        "_postman_id": "03831792-2342-4217-9121-123412341234",
+        "name": "Library Management System",
+        "description": "Microservices Demo Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Add Book",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"The Alchemist\",\n    \"author\": \"Paulo Coelho\",\n    \"isbn\": \"978-0062315007\",\n    \"category\": \"Adventure\",\n    \"availableCopies\": 10\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/books",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "books"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Get All Books",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/books",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "books"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Register Member",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Jane User\",\n    \"email\": \"jane@example.com\",\n    \"phone\": \"555-0199\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/members",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "members"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "4. Get All Members",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/members",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "members"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "5. Issue Book (Detailed)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"bookId\": 1,\n    \"memberId\": 1\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/issues",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "issues"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "6. Get Issues by Member",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/issues?memberId=1",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "issues"
+                    ],
+                    "query": [
+                        {
+                            "key": "memberId",
+                            "value": "1"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "7. Return Book (Detailed)",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"bookId\": 1,\n    \"memberId\": 1\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/issues/return",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "issues",
+                        "return"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
